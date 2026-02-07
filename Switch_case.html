@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <input type="number" id="day" placeholder="Nhập số 1-7">
+  <button onclick="checkDay()">Kiểm tra</button>
+  <p id="result"></p>
+
+  <script>
+    function checkDay() {
+      let d = Number(document.getElementById("day").value);
+      let text;
+
+      switch (d) {
+        case 1: text = "Chủ Nhật"; break;
+        case 2: text = "Thứ hai"; break;
+        case 3: text = "Thứ ba"; break;
+        case 4: text = "Thứ tư"; break;
+        case 5: text = "Thứ năm"; break;
+        case 6: text = "Thứ sáu"; break;
+        case 7: text = "Thứ bảy"; break;
+        default: text = "Số không hợp lệ";
+      }
+
+      document.getElementById("result").innerHTML = text;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Xếp loại học lực</title>
+</head>
+<body>
+  <h2>Nhập điểm cuối kỳ</h2>
+  <input type="number" id="score" placeholder="0 - 100">
+  <button onclick="checkScore()">Kiểm tra</button>
+
+  <p id="result"></p>
+
+  <script>
+    function checkScore() {
+      let score = Number(document.getElementById("score").value);
+      let result = "";
+
+      if (score < 0 || score > 100) {
+        result = "Điểm không hợp lệ";
+      } else if (score >= 85) {
+        result = "Giỏi – Pass module";
+      } else if (score >= 75) {
+        result = "Khá – Pass module";
+      } else if (score >= 50) {
+        result = "Trung bình – Cần cố gắng thêm";
+      } else {
+        result = "Fail module";
+      }
+
+      document.getElementById("result").innerHTML = result;
+    }
+  </script>
+</body>
+</html>

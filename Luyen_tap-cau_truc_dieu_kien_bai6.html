@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Tính thưởng cuối năm cho nhân viên</title>
+</head>
+<body>
+  <h2>Tính thưởng theo hiệu suất</h2>
+
+  <input type="number" id="salary" placeholder="Lương cơ bản (VNĐ)">
+  <input type="number" id="rate" placeholder="Hiệu suất (%)">
+  <button onclick="calcBonus()">Tính</button>
+
+  <p id="result"></p>
+
+  <script>
+    function calcBonus() {
+      let salary = Number(document.getElementById("salary").value);
+      let rate = Number(document.getElementById("rate").value);
+      let bonus = 0;
+      let text = "";
+
+      if (salary <= 0 || rate < 0 || rate > 100) {
+        text = "Dữ liệu không hợp lệ";
+      } else if (rate >= 90) {
+        bonus = salary * 0.3;
+        text = "Xuất sắc – Thưởng 30%";
+      } else if (rate >= 75) {
+        bonus = salary * 0.2;
+        text = "Tốt – Thưởng 20%";
+      } else if (rate >= 60) {
+        bonus = salary * 0.1;
+        text = "Đạt – Thưởng 10%";
+      } else {
+        bonus = 0;
+        text = "Không thưởng";
+      }
+
+      document.getElementById("result").innerHTML =
+        text + "<br>Tiền thưởng: " + bonus.toLocaleString() + " VNĐ";
+    }
+  </script>
+</body>
+</html>

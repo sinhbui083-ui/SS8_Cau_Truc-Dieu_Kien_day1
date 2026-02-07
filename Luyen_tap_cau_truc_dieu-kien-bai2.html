@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h2>Menu hệ thống</h2>
+  <input type="number" id="choice" placeholder="1-4">
+  <button onclick="menu()">Chọn</button>
+
+  <p id="menuResult"></p>
+
+  <script>
+    function menu() {
+      let choice = Number(document.getElementById("choice").value);
+      let result = "";
+
+      switch (choice) {
+        case 1:
+          result = "Xem thông tin tài khoản";
+          break;
+        case 2:
+          result = "Chỉnh sửa thông tin";
+          break;
+        case 3:
+          result = "Đổi mật khẩu";
+          break;
+        case 4:
+          result = "Đăng xuất";
+          break;
+        default:
+          result = "Lựa chọn không hợp lệ";
+      }
+
+      document.getElementById("menuResult").innerHTML = result;
+    }
+  </script>
+</body>
+</html>

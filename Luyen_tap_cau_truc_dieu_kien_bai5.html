@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h2>Giám sát nhiệt độ động cơ</h2>
+  <input type="number" id="temp" placeholder="Nhiệt độ °C">
+  <button onclick="checkTemp()">Kiểm tra cảm biến và nhiệt độ oto</button>
+
+  <p id="status"></p>
+
+  <script>
+    function checkTemp() {
+      let temp = Number(document.getElementById("temp").value);
+      let status = "";
+
+      if (temp < 0) {
+        status = "Lỗi cảm biến";
+      } else if (temp < 90) {
+        status = "Động cơ hoạt động bình thường";
+      } else if (temp <= 105) {
+        status = "Nhiệt độ cao – theo dõi";
+      } else {
+        status = "Quá nhiệt – dừng xe ngay";
+      }
+
+      document.getElementById("status").innerHTML = status;
+    }
+  </script>
+</body>
+</html>
